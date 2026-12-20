@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JetStorm | Service Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" href="#home"><span class="logo-mark">J</span> JetStorm</a>
+    <div class="nav-links">
+      <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About Us</a><a href="#contact">Contact Us</a>
+    </div>
+    <div class="nav-user"><span>Welcome, <strong id="username">Guest</strong></span><button id="logoutBtn" class="logout">Logout</button></div>
+  </nav>
+
+  <main class="page" id="home">
+    <aside class="cart-panel">
+      <div class="section-heading"><div><p class="eyebrow">YOUR SELECTION</p><h2>Added Items</h2></div><span class="cart-count" id="cartCount">0</span></div>
+      <p class="muted" id="emptyMessage">No items have been added yet. Explore our services and add something you like.</p>
+      <ul id="cartList" class="cart-list"></ul>
+      <div class="total-row"><span>Total Amount</span><strong id="totalAmount">₹0</strong></div>
+      <button class="primary full" id="cartBookBtn">Book Selected Services</button>
+      <div class="secure-note">🔒 Secure and simple booking</div>
+    </aside>
+
+    <section class="services-panel" id="services">
+      <div class="hero">
+        <div><p class="eyebrow">MAKE TIME FOR WHAT MATTERS</p><h1>Browse our <span>services.</span></h1>
+        <p class="hero-copy">Reliable services, thoughtful care, and easy booking — all in one place.</p></div>
+        <div class="hero-badge"><span>✦</span><small>BOOK WITH<br>CONFIDENCE</small></div>
+      </div>
+      <div class="service-grid" id="serviceGrid"></div>
+      <div class="booking-strip">
+        <div><strong>Found what you need?</strong><p>Add services to your cart and book them in just a few steps.</p></div>
+        <div class="strip-actions"><button class="secondary" id="addSelectedBtn">Add to Cart</button><button class="primary" id="bookNowBtn">Book Now ↗</button></div>
+      </div>
+      <section class="about" id="about"><h2>Service made simple.</h2><p>JetStorm brings useful everyday services together with transparent pricing and a smooth booking experience.</p></section>
+      <footer id="contact">Questions? Contact us at <a href="mailto:hello@jetstorm.example">hello@jetstorm.example</a> <span>© 2026 JetStorm</span></footer>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <form class="booking-form" id="bookingForm">
+      <button type="button" class="close-modal" id="closeModal" aria-label="Close">×</button>
+      <p class="eyebrow">ALMOST THERE</p><h2>Book now</h2><p class="muted">Enter your details to confirm your selected services.</p>
+      <label>Full name<input type="text" id="fullName" placeholder="Your full name" required></label>
+      <label>Email address<input type="email" id="email" placeholder="you@example.com" required></label>
+      <label>Password<input type="password" id="password" minlength="6" placeholder="At least 6 characters" required></label>
+      <div class="form-summary"><span id="bookingSummary">0 services selected</span><strong id="formTotal">₹0</strong></div>
+      <button class="primary full" type="submit">Confirm Booking</button>
+      <p class="form-note">Demo only — no payment or account details are stored.</p>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
